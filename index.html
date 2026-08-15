@@ -203,19 +203,17 @@
         accent-color: #1e3a8a;
     }
 
-    /* ---------- Diagnóstico / observaciones (llena el espacio restante) ---------- */
+    /* ---------- Diagnóstico / observaciones ---------- */
     .diag-block {
         display: flex;
         flex-direction: column;
-        flex: 1;
-        min-height: 0;
+        flex-shrink: 0;
     }
     .diag-block .section-title { flex-shrink: 0; }
 
     textarea {
         width: 100%;
-        flex: 1;
-        min-height: 0;
+        height: 55mm;
         padding: 2.5mm;
         border: 0.25mm solid #d1d5db;
         border-radius: 1mm;
