@@ -1,526 +1,377 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reporte Técnico - COAPER</title>
-    <style>
-        @page { margin: 0; size: A4; }
-        
-        body { 
-            font-family: "Segoe UI", Arial, sans-serif;
-            color: #333; 
-            line-height: 1.3; 
-            font-size: 13px;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte Técnico - COAPER</title>
+<style>
+    /* ============================================================
+       DISEÑO BASADO EN HOJA A4 REAL (210mm x 297mm)
+       El documento SIEMPRE ocupa exactamente una hoja A4:
+       las medidas están calculadas en mm, y el cuadro de
+       observaciones se ajusta (flex) para llenar el espacio
+       restante sin nunca desbordar a una segunda hoja.
+       ============================================================ */
+
+    * { box-sizing: border-box; }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #e5e7eb;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #111827;
+    }
+
+    /* ---------- Botón de acción (no se imprime) ---------- */
+    .btn-print {
+        background-color: #111827;
+        color: white;
+        padding: 8px 16px;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+        font-weight: bold;
+        display: block;
+        margin: 14px auto 0 auto;
+        font-size: 13px;
+    }
+    .btn-print:hover { background-color: #374151; }
+
+    /* ---------- Hoja A4 ---------- */
+    .page {
+        width: 210mm;
+        height: 297mm;
+        margin: 14px auto;
+        padding: 10mm 12mm;
+        background-color: #fff;
+        box-shadow: 0 0 8px rgba(0,0,0,0.25);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* ---------- Encabezado ---------- */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 3mm;
+        border-bottom: 1.2mm solid #111827;
+        margin-bottom: 4mm;
+        flex-shrink: 0;
+    }
+
+    .main-logo { max-width: 42mm; height: auto; margin-bottom: 1mm; }
+
+    .report-title { font-size: 10.5pt; font-weight: 700; margin: 0; }
+    .subtitle { font-size: 7.5pt; color: #9ca3af; margin: 0; }
+
+    .header-right { text-align: right; }
+
+    .header-row {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin-bottom: 1.3mm;
+    }
+    .header-row label {
+        font-weight: 700;
+        margin-right: 2mm;
+        font-size: 8.5pt;
+    }
+    .header-row input {
+        padding: 0.8mm 1.5mm;
+        border: 0.25mm solid #d1d5db;
+        border-radius: 1mm;
+        font-family: inherit;
+        font-size: 8.5pt;
+        width: 26mm;
+        background-color: #fff;
+        color: #111827;
+    }
+    .date-input-container input[type="date"] {
+        border: none;
+        width: 26mm;
+        padding: 0;
+        text-align: right;
+        outline: none;
+        font-family: inherit;
+        font-size: 8.5pt;
+    }
+
+    /* ---------- Títulos de sección ---------- */
+    .section-title {
+        background-color: #f3f4f6;
+        font-weight: 700;
+        font-size: 9pt;
+        padding: 1.3mm 2.5mm;
+        border-left: 1mm solid #dc2626;
+        margin: 3mm 0 2.5mm 0;
+        flex-shrink: 0;
+    }
+    .section-title.first { margin-top: 0; }
+
+    /* ---------- Grid 2 columnas (fluidos / batería) ---------- */
+    .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 6mm;
+        flex-shrink: 0;
+    }
+    .grid-2 .section-title { margin-top: 0; }
+
+    .data-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.6mm;
+    }
+    .data-row label { width: 30mm; color: #4b5563; font-size: 8pt; }
+    .data-row input {
+        flex: 1;
+        padding: 0.8mm 1.5mm;
+        border: 0.25mm solid #d1d5db;
+        border-radius: 1mm;
+        font-family: inherit;
+        font-size: 8pt;
+        color: #111827;
+    }
+
+    /* ---------- Medidas de desgaste ---------- */
+    .desgaste-block { flex-shrink: 0; }
+
+    .subsection-title {
+        font-weight: 700;
+        font-size: 8pt;
+        margin: 1.5mm 0 1.5mm 0;
+    }
+
+    .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        text-align: center;
+        margin-bottom: 2mm;
+    }
+    .grid-4-item { display: flex; flex-direction: column; align-items: center; }
+    .grid-4-item label { color: #4b5563; font-size: 7.8pt; margin-bottom: 1mm; }
+
+    .input-group { display: flex; align-items: center; justify-content: center; gap: 1.2mm; }
+    .input-group input {
+        width: 13mm;
+        text-align: center;
+        padding: 0.8mm;
+        border: 0.25mm solid #d1d5db;
+        border-radius: 1mm;
+        font-family: inherit;
+        font-size: 7.8pt;
+        color: #111827;
+    }
+    .input-group span { color: #4b5563; font-size: 7.8pt; }
+
+    /* ---------- Suspensión y dirección ---------- */
+    .suspension-block { flex-shrink: 0; }
+
+    .suspension-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.6mm 6mm;
+        margin-bottom: 1mm;
+    }
+    .suspension-item { display: flex; align-items: center; }
+    .suspension-label {
+        font-weight: 700;
+        font-size: 8pt;
+        width: 26mm;
+        margin-right: 1.5mm;
+        line-height: 1.25;
+    }
+    .suspension-options { display: flex; gap: 4mm; flex: 1; }
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 1.5mm;
+        font-size: 8pt;
+        color: #374151;
+        line-height: 1.25;
+        cursor: pointer;
+    }
+    .checkbox-group input[type="checkbox"] {
+        margin: 0;
+        width: 3mm;
+        height: 3mm;
+        cursor: pointer;
+        accent-color: #1e3a8a;
+    }
+
+    /* ---------- Diagnóstico / observaciones (llena el espacio restante) ---------- */
+    .diag-block {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+    }
+    .diag-block .section-title { flex-shrink: 0; }
+
+    textarea {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        padding: 2.5mm;
+        border: 0.25mm solid #d1d5db;
+        border-radius: 1mm;
+        outline: none;
+        font-family: inherit;
+        font-size: 8.5pt;
+        resize: none;
+        color: #111827;
+        background-color: transparent;
+        line-height: 1.4;
+    }
+
+    /* ---------- Impresión ---------- */
+    @media print {
+        @page { size: A4; margin: 0; }
+
+        html, body { background-color: #fff; }
+
+        .btn-print { display: none !important; }
+
+        .page {
             margin: 0;
-            padding: 40px;
-            background-color: #fff;
+            box-shadow: none;
+            width: 210mm;
+            height: 297mm;
+            padding: 10mm 12mm;
         }
 
-        .container { 
-            max-width: 750px; 
-            margin: 0 auto; 
-            background-color: #fff;
+        input, textarea {
+            border: 0.25mm solid #d1d5db !important;
+            background-color: #fff !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
         }
+        input[type="date"] { border: none !important; }
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            padding-bottom: 12px;
-            border-bottom: 2px solid #111827;
-            margin-bottom: 25px;
+        .section-title {
+            background-color: #f3f4f6 !important;
+            border-left: 1mm solid #dc2626 !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
         }
-
-        .header-left {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .main-logo {
-            max-width: 260px;
-            height: auto;
-            margin-bottom: 6px;
-        }
-
-        .report-title {
-            font-size: 14px;
-            font-weight: 700;
-            color: #111827;
-            margin: 0;
-        }
-
-        .subtitle {
-            font-size: 11px;
-            color: #9ca3af;
-            margin: 0;
-        }
-
-        .header-right {
-            text-align: right;
-        }
-
-        .header-row {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            margin-bottom: 6px;
-        }
-
-        .header-row label {
-            font-weight: 700;
-            color: #111827;
-            margin-right: 6px;
-            font-size: 12px;
-        }
-
-        .header-row input {
-            padding: 4px 6px;
-            border: 1px solid #d1d5db;
-            border-radius: 2px;
-            font-family: inherit;
-            font-size: 12px;
-            width: 100px;
-            box-sizing: border-box;
-            background-color: #fff;
-            color: #111827;
-        }
-        
-        .date-input-container {
-            display: flex;
-            align-items: center;
-            border: none;
-        }
-        .date-input-container input[type="date"] {
-            border: none;
-            width: 100px;
-            padding: 0;
-            text-align: right;
-            outline: none;
-            color: #111827;
-            font-family: inherit;
-            font-size: 12px;
-        }
-
-        .section-title { 
-            background-color: #f3f4f6;
-            color: #111827;
-            font-weight: 700;
-            font-size: 13px;
-            padding: 5px 10px;
-            border-left: 4px solid #dc2626;
-            margin-bottom: 15px;
-            margin-top: 25px;
-        }
-
-        .section-title:first-child,
-        .grid-2 .section-title {
-            margin-top: 0;
-        }
-
-        .grid-2 { 
-            display: grid; 
-            grid-template-columns: 1fr 1fr; 
-            gap: 25px; 
-        }
-
-        .data-row {
-            display: flex;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .data-row label {
-            width: 120px;
-            color: #4b5563;
-            font-size: 12px;
-        }
-
-        .data-row input {
-            flex: 1;
-            padding: 4px 6px;
-            border: 1px solid #d1d5db;
-            border-radius: 2px;
-            font-family: inherit;
-            font-size: 12px;
-            color: #111827;
-        }
-
-        .subsection-title {
-            font-weight: 700;
-            color: #111827;
-            font-size: 12px;
-            margin: 20px 0 10px 0;
-        }
-
-        .grid-4 { 
-            display: grid; 
-            grid-template-columns: repeat(4, 1fr); 
-            text-align: center; 
-            margin-bottom: 15px;
-        }
-
-        .grid-4-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .grid-4-item label {
-            color: #4b5563;
-            font-size: 12px;
-            margin-bottom: 6px;
-        }
-
-        .input-group {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .input-group input {
-            width: 50px;
-            text-align: center;
-            padding: 3px;
-            border: 1px solid #d1d5db;
-            border-radius: 2px;
-            font-family: inherit;
-            font-size: 12px;
-            color: #111827;
-        }
-
-        .input-group span {
-            color: #4b5563;
-            font-size: 12px;
-        }
-
-        textarea { 
-            width: 100%; 
-            padding: 8px;
-            border: 1px solid #d1d5db;
-            border-radius: 3px;
-            outline: none;
-            box-sizing: border-box; 
-            height: 160px;
-            max-height: 160px;
-            overflow: hidden;
-            font-family: inherit; 
-            font-size: 12px;
-            resize: none;
-            color: #111827;
-            background-color: transparent;
-            line-height: 1.4;
-        }
-
-        .btn-print { 
-            background-color: #111827;
-            color: white; 
-            padding: 8px 16px; 
-            border: none; 
-            cursor: pointer; 
-            border-radius: 4px; 
-            font-weight: bold; 
-            position: absolute;
-            top: 20px;
-            right: 40px;
-            display: flex;
-            align-items: center;
-            font-size: 12px;
-        }
-
-        .btn-print:hover { background-color: #374151; }
-
-        .suspension-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px 25px;
-            margin-bottom: 15px;
-        }
-        .suspension-item {
-            display: flex;
-            align-items: center;
-        }
-        .suspension-label {
-            font-weight: 700;
-            color: #111827;
-            font-size: 13px;
-            width: 110px;
-            margin-right: 5px;
-            line-height: 1.3;
-        }
-        .suspension-options {
-            display: flex;
-            gap: 15px;
-            flex: 1;
-        }
-        .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            color: #374151;
-            line-height: 1.3;
-            cursor: pointer;
-        }
-        .checkbox-group input[type="checkbox"] {
-            margin: 0;
-            width: 14px;
-            height: 14px;
-            cursor: pointer;
-            accent-color: #1e3a8a;
-        }
-
-        /* ===================== AJUSTES PARA IMPRESIÓN: TODO EN 1 HOJA ===================== */
-        @media print {
-            body { 
-                padding: 0.4cm 1cm; 
-                font-size: 10px;
-                line-height: 1.15;
-                -webkit-print-color-adjust: exact !important; 
-                print-color-adjust: exact !important;
-            }
-
-            .btn-print { display: none !important; }
-
-            .header {
-                padding-bottom: 4px;
-                margin-bottom: 6px;
-            }
-
-            .main-logo {
-                max-width: 160px;
-                margin-bottom: 2px;
-            }
-
-            .report-title { font-size: 11px; }
-            .subtitle { font-size: 8px; }
-
-            .header-row { margin-bottom: 2px; }
-            .header-row label { font-size: 10px; }
-            .header-row input { font-size: 10px; padding: 1px 4px; width: 80px; }
-            .date-input-container input[type="date"] { font-size: 10px; width: 80px; }
-
-            .section-title {
-                background-color: #f3f4f6 !important;
-                border-left: 4px solid #dc2626 !important;
-                font-size: 10.5px;
-                padding: 2px 8px;
-                margin-bottom: 5px;
-                margin-top: 6px !important;
-                page-break-after: avoid;
-            }
-
-            .grid-2 { gap: 18px; }
-
-            .data-row { margin-bottom: 2px; }
-            .data-row label { font-size: 10px; width: 105px; }
-            .data-row input { font-size: 10px; padding: 1px 4px; }
-
-            .subsection-title {
-                font-size: 10px;
-                margin: 5px 0 3px 0;
-            }
-
-            .grid-4 { margin-bottom: 3px; }
-            .grid-4-item label { font-size: 10px; margin-bottom: 2px; }
-            .input-group input { font-size: 10px; padding: 1px; width: 38px; }
-            .input-group span { font-size: 10px; }
-
-            .suspension-grid { gap: 3px 20px; margin-bottom: 3px; }
-            .suspension-label { font-size: 10px; width: 95px; }
-            .checkbox-group { font-size: 10px; }
-            .checkbox-group input[type="checkbox"] { width: 10px; height: 10px; }
-
-            textarea { height: 55px; max-height: 55px; font-size: 10px; padding: 4px; }
-
-            input {
-                border: 1px solid #d1d5db !important;
-                background-color: #fff !important;
-            }
-            input[type="date"] {
-                border: none !important;
-            }
-            textarea {
-                border: none !important;
-            }
-
-            /* Evita que una sección se corte entre dos hojas */
-            .section-title, .grid-4, .suspension-grid, .grid-2, .header {
-                page-break-inside: avoid;
-            }
-
-            /* Límite duro: garantiza que nunca se genere una 2da hoja */
-            html, body {
-                height: 297mm;
-                max-height: 297mm;
-                overflow: hidden;
-            }
-            .container {
-                max-height: 289mm;
-                overflow: hidden;
-            }
-        }
-    </style>
+    }
+</style>
 </head>
 <body>
-    <button class="btn-print" onclick="window.print()">Imprimir</button>
-    <div class="container">
-        <div class="header">
-            <div class="header-left">
-                <img src="logo.png" alt="Logo COAPER" class="main-logo">
-                <p class="report-title">Reporte de Mantenimiento Preventivo / Correctivo</p>
-                <p class="subtitle">*Documento anexo a factura</p>
+
+<button class="btn-print" onclick="window.print()">Imprimir</button>
+
+<div class="page">
+    <div class="header">
+        <div class="header-left">
+            <img src="logo.png" alt="Logo COAPER" class="main-logo">
+            <p class="report-title">Reporte de Mantenimiento Preventivo / Correctivo</p>
+            <p class="subtitle">*Documento anexo a factura</p>
+        </div>
+        <div class="header-right">
+            <div class="header-row">
+                <label>Fecha:</label>
+                <div class="date-input-container">
+                    <input type="date" id="fecha">
+                </div>
             </div>
-            <div class="header-right">
-                <div class="header-row">
-                    <label>Fecha:</label> 
-                    <div class="date-input-container">
-                        <input type="date" id="fecha">
-                    </div>
-                </div>
-                <div class="header-row">
-                    <label>Placa:</label> 
-                    <input type="text" id="placa" style="font-weight: bold; text-transform: uppercase;">
-                </div>
-                <div class="header-row">
-                    <label>Kilometraje:</label> 
-                    <input type="text" id="km">
-                </div>
+            <div class="header-row">
+                <label>Placa:</label>
+                <input type="text" id="placa" style="font-weight:bold; text-transform:uppercase;">
+            </div>
+            <div class="header-row">
+                <label>Kilometraje:</label>
+                <input type="text" id="km">
             </div>
         </div>
+    </div>
 
-        <div class="grid-2">
-            <div>
-                <div class="section-title">Revisión de Fluidos</div>
-                <div class="data-row">
-                    <label>Aceite de Motor:</label> 
-                    <input type="text" id="aceite">
-                </div>
-                <div class="data-row">
-                    <label>Líquido de Frenos:</label> 
-                    <input type="text" id="liquido_frenos">
-                </div>
-                <div class="data-row">
-                    <label>Refrigerante:</label> 
-                    <input type="text" id="refrigerante">
-                </div>
-            </div>
-            <div>
-                <div class="section-title">Batería y Escáner</div>
-                <div class="data-row">
-                    <label>Voltaje Batería:</label> 
-                    <input type="text" id="voltaje">
-                </div>
-                <div class="data-row">
-                    <label>Escaneo (DTC):</label> 
-                    <input type="text" id="dtc">
-                </div>
-                <div class="data-row">
-                    <label>Filtro Aire/Cabina:</label> 
-                    <input type="text" id="filtro">
-                </div>
-            </div>
+    <div class="grid-2">
+        <div>
+            <div class="section-title first">Revisión de Fluidos</div>
+            <div class="data-row"><label>Aceite de Motor:</label><input type="text" id="aceite"></div>
+            <div class="data-row"><label>Líquido de Frenos:</label><input type="text" id="liquido_frenos"></div>
+            <div class="data-row"><label>Refrigerante:</label><input type="text" id="refrigerante"></div>
         </div>
+        <div>
+            <div class="section-title first">Batería y Escáner</div>
+            <div class="data-row"><label>Voltaje Batería:</label><input type="text" id="voltaje"></div>
+            <div class="data-row"><label>Escaneo (DTC):</label><input type="text" id="dtc"></div>
+            <div class="data-row"><label>Filtro Aire/Cabina:</label><input type="text" id="filtro"></div>
+        </div>
+    </div>
 
+    <div class="desgaste-block">
         <div class="section-title">Medidas de Desgaste (Frenos y Neumáticos)</div>
-        
+
         <p class="subsection-title">Grosor de Pastillas de Freno (mm):</p>
         <div class="grid-4">
-            <div class="grid-4-item">
-                <label>Del. Izquierda</label>
-                <div class="input-group"><input type="text" id="pastilla_di"> <span>mm</span></div>
-            </div>
-            <div class="grid-4-item">
-                <label>Del. Derecha</label>
-                <div class="input-group"><input type="text" id="pastilla_dd"> <span>mm</span></div>
-            </div>
-            <div class="grid-4-item">
-                <label>Tras. Izquierda</label>
-                <div class="input-group"><input type="text" id="pastilla_ti"> <span>mm</span></div>
-            </div>
-            <div class="grid-4-item">
-                <label>Tras. Derecha</label>
-                <div class="input-group"><input type="text" id="pastilla_td"> <span>mm</span></div>
-            </div>
+            <div class="grid-4-item"><label>Del. Izquierda</label><div class="input-group"><input type="text" id="pastilla_di"><span>mm</span></div></div>
+            <div class="grid-4-item"><label>Del. Derecha</label><div class="input-group"><input type="text" id="pastilla_dd"><span>mm</span></div></div>
+            <div class="grid-4-item"><label>Tras. Izquierda</label><div class="input-group"><input type="text" id="pastilla_ti"><span>mm</span></div></div>
+            <div class="grid-4-item"><label>Tras. Derecha</label><div class="input-group"><input type="text" id="pastilla_td"><span>mm</span></div></div>
         </div>
 
         <p class="subsection-title">Profundidad de Cocada / Llantas (mm):</p>
         <div class="grid-4">
-            <div class="grid-4-item">
-                <label>Del. Izquierda</label>
-                <div class="input-group"><input type="text" id="cocada_di"> <span>mm</span></div>
-            </div>
-            <div class="grid-4-item">
-                <label>Del. Derecha</label>
-                <div class="input-group"><input type="text" id="cocada_dd"> <span>mm</span></div>
-            </div>
-            <div class="grid-4-item">
-                <label>Tras. Izquierda</label>
-                <div class="input-group"><input type="text" id="cocada_ti"> <span>mm</span></div>
-            </div>
-            <div class="grid-4-item">
-                <label>Tras. Derecha</label>
-                <div class="input-group"><input type="text" id="cocada_td"> <span>mm</span></div>
-            </div>
+            <div class="grid-4-item"><label>Del. Izquierda</label><div class="input-group"><input type="text" id="cocada_di"><span>mm</span></div></div>
+            <div class="grid-4-item"><label>Del. Derecha</label><div class="input-group"><input type="text" id="cocada_dd"><span>mm</span></div></div>
+            <div class="grid-4-item"><label>Tras. Izquierda</label><div class="input-group"><input type="text" id="cocada_ti"><span>mm</span></div></div>
+            <div class="grid-4-item"><label>Tras. Derecha</label><div class="input-group"><input type="text" id="cocada_td"><span>mm</span></div></div>
         </div>
 
         <p class="subsection-title">Presión de Neumáticos (PSI):</p>
         <div class="grid-4">
-            <div class="grid-4-item">
-                <label>Del. Izquierda</label>
-                <div class="input-group"><input type="text" id="presion_di"></div>
-            </div>
-            <div class="grid-4-item">
-                <label>Del. Derecha</label>
-                <div class="input-group"><input type="text" id="presion_dd"></div>
-            </div>
-            <div class="grid-4-item">
-                <label>Tras. Izquierda</label>
-                <div class="input-group"><input type="text" id="presion_ti"></div>
-            </div>
-            <div class="grid-4-item">
-                <label>Tras. Derecha</label>
-                <div class="input-group"><input type="text" id="presion_td"></div>
-            </div>
+            <div class="grid-4-item"><label>Del. Izquierda</label><div class="input-group"><input type="text" id="presion_di"></div></div>
+            <div class="grid-4-item"><label>Del. Derecha</label><div class="input-group"><input type="text" id="presion_dd"></div></div>
+            <div class="grid-4-item"><label>Tras. Izquierda</label><div class="input-group"><input type="text" id="presion_ti"></div></div>
+            <div class="grid-4-item"><label>Tras. Derecha</label><div class="input-group"><input type="text" id="presion_td"></div></div>
         </div>
+    </div>
 
+    <div class="suspension-block">
         <div class="section-title">Estado del Sistema de Suspensión y Dirección</div>
-        
         <div class="suspension-grid">
             <div class="suspension-item">
-                <div class="suspension-label">Amortiguadores<br>Delanteros:</div>
+                <div class="suspension-label">Amortiguadores Delanteros:</div>
                 <div class="suspension-options">
                     <label class="checkbox-group"><input type="checkbox" id="amort_del_ok"> OK</label>
-                    <label class="checkbox-group" style="margin-left: 5px;"><input type="checkbox" id="amort_del_falla"> Fugas / Requiere<br>cambio</label>
+                    <label class="checkbox-group"><input type="checkbox" id="amort_del_falla"> Fugas / Requiere cambio</label>
                 </div>
             </div>
             <div class="suspension-item">
-                <div class="suspension-label">Amortiguadores<br>Traseros:</div>
+                <div class="suspension-label">Amortiguadores Traseros:</div>
                 <div class="suspension-options">
                     <label class="checkbox-group"><input type="checkbox" id="amort_tras_ok"> OK</label>
-                    <label class="checkbox-group" style="margin-left: 5px;"><input type="checkbox" id="amort_tras_falla"> Fugas / Requiere<br>cambio</label>
+                    <label class="checkbox-group"><input type="checkbox" id="amort_tras_falla"> Fugas / Requiere cambio</label>
                 </div>
             </div>
             <div class="suspension-item">
-                <div class="suspension-label">Terminales y<br>Rótulas:</div>
+                <div class="suspension-label">Terminales y Rótulas:</div>
                 <div class="suspension-options">
-                    <label class="checkbox-group"><input type="checkbox" id="terminales_ok"> Sin<br>juego</label>
-                    <label class="checkbox-group" style="margin-left: 18px;"><input type="checkbox" id="terminales_falla"> Con juego /<br>Desgaste</label>
+                    <label class="checkbox-group"><input type="checkbox" id="terminales_ok"> Sin juego</label>
+                    <label class="checkbox-group"><input type="checkbox" id="terminales_falla"> Con juego / Desgaste</label>
                 </div>
             </div>
             <div class="suspension-item">
-                <div class="suspension-label" style="display: flex; align-items: center;">Bujes de Trapecio:</div>
+                <div class="suspension-label">Bujes de Trapecio:</div>
                 <div class="suspension-options">
-                    <label class="checkbox-group"><input type="checkbox" id="bujes_ok"> Buen<br>estado</label>
-                    <label class="checkbox-group" style="margin-left: 10px;"><input type="checkbox" id="bujes_falla"> Rotos /<br>Resecos</label>
+                    <label class="checkbox-group"><input type="checkbox" id="bujes_ok"> Buen estado</label>
+                    <label class="checkbox-group"><input type="checkbox" id="bujes_falla"> Rotos / Resecos</label>
                 </div>
             </div>
         </div>
+    </div>
 
+    <div class="diag-block">
         <div class="section-title">Diagnóstico, Observaciones y Recomendaciones</div>
         <textarea id="observaciones"></textarea>
     </div>
+</div>
+
 </body>
 </html>
