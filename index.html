@@ -43,11 +43,12 @@
         width: 210mm;
         height: 297mm;
         margin: 14px auto;
-        padding: 10mm 12mm;
+        padding: 12mm 14mm;
         background-color: #fff;
         box-shadow: 0 0 8px rgba(0,0,0,0.25);
         display: flex;
         flex-direction: column;
+        gap: 6.5mm;
         overflow: hidden;
     }
 
@@ -56,16 +57,15 @@
         display: flex;
         justify-content: space-between;
         align-items: flex-end;
-        padding-bottom: 3mm;
+        padding-bottom: 3.5mm;
         border-bottom: 1.2mm solid #111827;
-        margin-bottom: 4mm;
         flex-shrink: 0;
     }
 
-    .main-logo { max-width: 42mm; height: auto; margin-bottom: 1mm; }
+    .main-logo { max-width: 50mm; height: auto; margin-bottom: 1.5mm; }
 
-    .report-title { font-size: 10.5pt; font-weight: 700; margin: 0; }
-    .subtitle { font-size: 7.5pt; color: #9ca3af; margin: 0; }
+    .report-title { font-size: 12.5pt; font-weight: 700; margin: 0; }
+    .subtitle { font-size: 8.5pt; color: #9ca3af; margin: 0; }
 
     .header-right { text-align: right; }
 
@@ -73,67 +73,65 @@
         display: flex;
         justify-content: flex-end;
         align-items: center;
-        margin-bottom: 1.3mm;
+        margin-bottom: 2mm;
     }
     .header-row label {
         font-weight: 700;
-        margin-right: 2mm;
-        font-size: 8.5pt;
+        margin-right: 2.5mm;
+        font-size: 10pt;
     }
     .header-row input {
-        padding: 0.8mm 1.5mm;
+        padding: 1.3mm 2mm;
         border: 0.25mm solid #d1d5db;
         border-radius: 1mm;
         font-family: inherit;
-        font-size: 8.5pt;
-        width: 26mm;
+        font-size: 10pt;
+        width: 32mm;
         background-color: #fff;
         color: #111827;
     }
     .date-input-container input[type="date"] {
         border: none;
-        width: 26mm;
+        width: 32mm;
         padding: 0;
         text-align: right;
         outline: none;
         font-family: inherit;
-        font-size: 8.5pt;
+        font-size: 10pt;
     }
 
     /* ---------- Títulos de sección ---------- */
     .section-title {
         background-color: #f3f4f6;
         font-weight: 700;
-        font-size: 9pt;
-        padding: 1.3mm 2.5mm;
+        font-size: 10.5pt;
+        padding: 1.8mm 3mm;
         border-left: 1mm solid #dc2626;
-        margin: 3mm 0 2.5mm 0;
+        margin: 0 0 3.5mm 0;
         flex-shrink: 0;
     }
-    .section-title.first { margin-top: 0; }
 
     /* ---------- Grid 2 columnas (fluidos / batería) ---------- */
     .grid-2 {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 0 6mm;
+        gap: 0 8mm;
         flex-shrink: 0;
     }
-    .grid-2 .section-title { margin-top: 0; }
 
     .data-row {
         display: flex;
         align-items: center;
-        margin-bottom: 1.6mm;
+        margin-bottom: 2.4mm;
     }
-    .data-row label { width: 30mm; color: #4b5563; font-size: 8pt; }
+    .data-row label { width: 34mm; color: #4b5563; font-size: 9.5pt; }
     .data-row input {
         flex: 1;
-        padding: 0.8mm 1.5mm;
+        padding: 1.3mm 2mm;
         border: 0.25mm solid #d1d5db;
         border-radius: 1mm;
         font-family: inherit;
-        font-size: 8pt;
+        font-size: 9.5pt;
         color: #111827;
     }
 
@@ -142,31 +140,33 @@
 
     .subsection-title {
         font-weight: 700;
-        font-size: 8pt;
-        margin: 1.5mm 0 1.5mm 0;
+        font-size: 9.5pt;
+        margin: 0 0 2.2mm 0;
     }
 
     .grid-4 {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         text-align: center;
-        margin-bottom: 2mm;
+        margin-bottom: 4mm;
     }
     .grid-4-item { display: flex; flex-direction: column; align-items: center; }
-    .grid-4-item label { color: #4b5563; font-size: 7.8pt; margin-bottom: 1mm; }
+    .grid-4-item label { color: #4b5563; font-size: 9pt; margin-bottom: 1.5mm; }
 
-    .input-group { display: flex; align-items: center; justify-content: center; gap: 1.2mm; }
+    .desgaste-block .grid-4:last-child { margin-bottom: 0; }
+
+    .input-group { display: flex; align-items: center; justify-content: center; gap: 1.5mm; }
     .input-group input {
-        width: 13mm;
+        width: 16mm;
         text-align: center;
-        padding: 0.8mm;
+        padding: 1.3mm;
         border: 0.25mm solid #d1d5db;
         border-radius: 1mm;
         font-family: inherit;
-        font-size: 7.8pt;
+        font-size: 9pt;
         color: #111827;
     }
-    .input-group span { color: #4b5563; font-size: 7.8pt; }
+    .input-group span { color: #4b5563; font-size: 9pt; }
 
     /* ---------- Suspensión y dirección ---------- */
     .suspension-block { flex-shrink: 0; }
@@ -174,31 +174,30 @@
     .suspension-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 1.6mm 6mm;
-        margin-bottom: 1mm;
+        gap: 2.6mm 8mm;
     }
     .suspension-item { display: flex; align-items: center; }
     .suspension-label {
         font-weight: 700;
-        font-size: 8pt;
-        width: 26mm;
-        margin-right: 1.5mm;
+        font-size: 9.5pt;
+        width: 30mm;
+        margin-right: 2mm;
         line-height: 1.25;
     }
-    .suspension-options { display: flex; gap: 4mm; flex: 1; }
+    .suspension-options { display: flex; gap: 5mm; flex: 1; }
     .checkbox-group {
         display: flex;
         align-items: center;
-        gap: 1.5mm;
-        font-size: 8pt;
+        gap: 2mm;
+        font-size: 9.5pt;
         color: #374151;
         line-height: 1.25;
         cursor: pointer;
     }
     .checkbox-group input[type="checkbox"] {
         margin: 0;
-        width: 3mm;
-        height: 3mm;
+        width: 3.6mm;
+        height: 3.6mm;
         cursor: pointer;
         accent-color: #1e3a8a;
     }
@@ -207,23 +206,25 @@
     .diag-block {
         display: flex;
         flex-direction: column;
-        flex-shrink: 0;
+        flex: 1;
+        min-height: 0;
     }
     .diag-block .section-title { flex-shrink: 0; }
 
     textarea {
         width: 100%;
-        height: 55mm;
-        padding: 2.5mm;
+        flex: 1;
+        min-height: 0;
+        padding: 3mm;
         border: 0.25mm solid #d1d5db;
         border-radius: 1mm;
         outline: none;
         font-family: inherit;
-        font-size: 8.5pt;
+        font-size: 9.5pt;
         resize: none;
         color: #111827;
         background-color: transparent;
-        line-height: 1.4;
+        line-height: 1.5;
     }
 
     /* ---------- Impresión ---------- */
@@ -290,13 +291,13 @@
 
     <div class="grid-2">
         <div>
-            <div class="section-title first">Revisión de Fluidos</div>
+            <div class="section-title">Revisión de Fluidos</div>
             <div class="data-row"><label>Aceite de Motor:</label><input type="text" id="aceite"></div>
             <div class="data-row"><label>Líquido de Frenos:</label><input type="text" id="liquido_frenos"></div>
             <div class="data-row"><label>Refrigerante:</label><input type="text" id="refrigerante"></div>
         </div>
         <div>
-            <div class="section-title first">Batería y Escáner</div>
+            <div class="section-title">Batería y Escáner</div>
             <div class="data-row"><label>Voltaje Batería:</label><input type="text" id="voltaje"></div>
             <div class="data-row"><label>Escaneo (DTC):</label><input type="text" id="dtc"></div>
             <div class="data-row"><label>Filtro Aire/Cabina:</label><input type="text" id="filtro"></div>
